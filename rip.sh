@@ -1,30 +1,36 @@
 #!/usr/bin/env bash
 
 OUTPUT_DIR="${HOME}/Videos/srv"
+DESTINATION_DIR="${HOME}/Videos/Rips"
 
-DISCNAME=$(makemkvcon -r info disc:0 | grep DRV:0 | cut -d',' -f6 | tr -d '"')
-mkdir -p "${HOME}/Videos/Rips/$DISCNAME"
-# ignore non-english audio channels, and only rip the main title
-makemkvcon mkv disc:0 all "${HOME}/Videos/Rips/$DISCNAME" --minlength=1800 --progress=-stdout
+# Check if tray is closed and disk has loaded
+if findmnt -n /dev/sr0 >/dev/null; then
+  echo "Ripping MKV container"
+  DISCNAME=$(makemkvcon -r info disc:0 | grep DRV:0 | cut -d',' -f6 | tr -d '"')
+  mkdir -p "$DESTINATION_DIR/$DISCNAME"
+  # ignore non-english audio channels, and only rip the main title
+  makemkvcon mkv disc:0 all "$DESTINATION_DIR/$DISCNAME" --minlength=1800 --progress=-stdout
 
-# TODO: get makemkv conf file ~/.MakeMKV/settings.conf
+  # TODO: get makemkv conf file ~/.MakeMKV/settings.conf
 
-eject
+  eject
 
-# Optional: rename & move into Jellyfin library with FileBot
-# TODO: change the action to "move"
-if command -v filebot >/dev/null 2>&1; then
+  # Optional: rename & move into Jellyfin library with FileBot
   echo "Renaming with filebot"
-  filebot -script fn:amc ~/Videos/Rips \
+
+  filebot -script fn:amc $DESTINATION_DIR \
   --output $OUTPUT_DIR \
   --action move \
   --conflict auto -non-strict \
   --def movieFormat="Movies/{n} ({y})/{n} ({y})" \
-        seriesFormat="TV Shows/{n}/Season {s.pad(2)}/{n} - S{s.pad(2)}E{e.pad(2)} - {t}"
+        seriesFormat="TV Shows/{n}/Season {s.pad(2)}/{n} - S{s.pad(2)}E{e.pad(2)} - {t}" \
+  --def clean=y \
+  --def unsorted=y
 
 else
-  echo "==> FileBot not installed; cleaned files...."
+  echo "No disc is mounted, please check the cd tray"
 fi
+
 
 ### demo AMC command
 # filebot -script fn:amc ~/Videos/Rips \
@@ -32,5 +38,7 @@ fi
 # --action move \
 # --conflict auto \
 # --def movieFormat="Movies/{n} ({y})/{n} ({y})" \
-#       seriesFormat="TV Shows/{n}/Season {s.pad(2)}/{n} - S{s.pad(2)}E{e.pad(2)} - {t}"
+#       seriesFormat="TV Shows/{n}/Season {s.pad(2)}/{n} - S{s.pad(2)}E{e.pad(2)} - {t}" \
+  # --def clean=y \
+  # --def unsorted=y
 

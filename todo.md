@@ -1,0 +1,5 @@
+- [ ] Include makemkv settings file
+- [ ] run rip.sh on a regular cron job
+- [ ] mount cd drive in docker so everything is self-contained
+- [ ] log errors somewhere
+- [ ] really consider converting to a real programming language

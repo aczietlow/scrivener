@@ -1,9 +1,11 @@
-Media Converter to transcode mkv files to mp4 files using ffmpeg
+Tool to Rip and transcode DVDs to mp4 files using ffmpeg
 
 ## Requirements
 
 - ffmpeg
 - mkvtoolnix
+- makemkv (purchased license required)
+- filebot (purchased license required)
 
 
 ## Installation (@TODO)
@@ -47,7 +49,6 @@ This will process a single mkv per execution. So after a single run, assuming 10
 ./assets/The Little Mermaid/b001.mkv
 ```
 
-
 Notice that during clean up the scrivener will delete the mkv file, as it's no longer need. 
 
 ## License
@@ -67,6 +68,7 @@ Scrivener - a person who writes a text, book, or other document for another pers
 The only reason worth doing anything: the pursuit of knowledge!
 
 `ffmpeg -encoders` - List all available encoders
+`pushd & popd` - a stack for cd in clis.
 
 ### Notes
 
