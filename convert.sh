@@ -184,6 +184,7 @@ find $input_dir -type f -name "*.mkv" | while read -r input_file; do
   if $debug_out; then
     debug
   fi
-# TODO add opt to delete source file when done.
-  rm "$input_file"
+# TODO: add opt to delete source file when done.
+# default to off
+  #rm "$input_file"
 done
