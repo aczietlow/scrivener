@@ -1,0 +1,6 @@
+.
+nvme0n1
+sr0
+sr1
+sr2
+zram0
