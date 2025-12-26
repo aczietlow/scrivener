@@ -1,11 +1,6 @@
 package main
 
 import (
-	"fmt"
-	"io/fs"
-	"log"
-	"os"
-
 	"github.com/aczietlow/scrivener/pkg/sysfs"
 )
 
@@ -16,20 +11,20 @@ const sysRoot = "/sys/"
 const srRoot = "/sys/devices/pci0000:00/0000:00:11.4/ata1/host0/target0:0:0/0:0:0:0/block/"
 
 func main() {
-	fileSystem := os.DirFS(sysRoot)
-
-	sysfs.WalkDir(fileSystem, "block", func(path string, d fs.DirEntry, err error) error {
-		if err != nil {
-			log.Fatal(err)
-		}
-
-		if path == "." {
-			return nil
-		}
-
-		fmt.Println(path)
-		return nil
-	})
+	sysfs.WalkDir2(blockRoot, sysfs.ParseDir)
+	// fileSystem := os.DirFS("/")
+	//
+	// err := sysfs.WalkDir(fileSystem, "sys/block", func(path string, d fs.DirEntry, err error) error {
+	// 	if err != nil {
+	// 		log.Fatal(err)
+	// 	}
+	// 	fmt.Println(path)
+	//
+	// 	return nil
+	// })
+	// if err != nil {
+	// 	fmt.Println(err)
+	// }
 
 	// blocks, err := sysfs.GetBlockDevicesFromSysFs()
 	// if err != nil {
